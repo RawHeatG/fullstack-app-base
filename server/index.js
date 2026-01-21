@@ -29,11 +29,19 @@ app.get("/", (req, res) => {
 app.post("/envelope", async (req, res) => {
   try {
     const { title, balance } = req.body;
+
+    if (!title) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Title is required" });
+    }
+
     const envelopeData = await Envelope.create({ title, balance });
+    console.log("POST /envelope - Success:", envelopeData);
     res.status(201).json({ success: true, data: envelopeData });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, error });
+    console.error("POST /envelope - Error:", error);
+    res.status(500).json({ success: false, error: error.message || error });
   }
 });
 
