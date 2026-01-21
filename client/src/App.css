@@ -31,7 +31,7 @@ input {
   min-width: 200px;
 }
 
-button {
+/* button {
   padding: 0.8rem 1.5rem;
   background-color: #646cff;
   color: white;
@@ -46,6 +46,8 @@ button {
 button:hover {
   background-color: #535bf2;
 }
+
+*/
 .list-section {
   text-align: left;
 }
